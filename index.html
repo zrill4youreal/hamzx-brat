@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  
+  <!-- SEO Meta Tags -->
+  <title>Brat Generator - Pembuat Teks Bergaya Online Gratis</title>
+  <meta name="description" content="Buat teks bergaya Brat yang viral dan trendy secara online gratis. Generator text dengan aesthetic brat style untuk media sosial dan konten kreatif.">
+  <meta name="keywords" content="brat generator, brat text generator, generator teks brat, brat style, aesthetic text, tren viral, social media content">
+  <meta name="author" content="Brat Generator">
+  <meta name="language" content="Indonesian">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Brat Generator - Pembuat Teks Bergaya Brat">
+  <meta property="og:description" content="Buat teks bergaya Brat yang viral dan trendy secara online gratis. Perfect untuk content creator dan media sosial.">
+  <meta property="og:locale" content="id_ID">
+  
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="Brat Generator - Pembuat Teks Brat">
+  <meta property="twitter:description" content="Buat teks bergaya Brat yang viral dan trendy secara online gratis. Perfect untuk content creator dan media sosial.">
+  
+  <!-- Theme Color -->
+  <meta name="theme-color" content="#8B5CF6">
+  
+  <!-- Resources -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/brat.css">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 font-inter">
+  <!-- Animated Background -->
+  <div class="fixed inset-0 overflow-hidden">
+    <div class="absolute -inset-10 opacity-50">
+      <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-blue-600 rounded-full mix-blend-multiply filter blur-xl animate-float"></div>
+      <div class="absolute top-1/3 right-1/4 w-72 h-72 bg-purple-600 rounded-full mix-blend-multiply filter blur-xl animate-float" style="animation-delay: 2s;"></div>
+      <div class="absolute bottom-1/4 left-1/3 w-72 h-72 bg-pink-600 rounded-full mix-blend-multiply filter blur-xl animate-float" style="animation-delay: 4s;"></div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="relative z-10 flex flex-col items-center justify-center min-h-screen p-4">
+    <!-- Header -->
+    <div class="text-center mb-8 animate-slide-up">
+      <h1 class="text-5xl md:text-6xl font-bold bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 bg-clip-text text-transparent mb-4 animate-gradient">
+        Brat Generator
+      </h1>
+      <p class="text-slate-300 text-lg mt-4 max-w-2xl mx-auto animate-fade-in">
+        Buat teks Brat yang trend dan viral untuk konten media sosial kamu
+      </p>
+    </div>
+
+    <!-- Main Generator Container -->
+    <div class="w-full max-w-md mx-auto mb-8">
+      <div class="backdrop-blur-lg bg-white/10 rounded-3xl shadow-2xl border border-white/20 p-8 animate-slide-up hover:shadow-3xl transition-all duration-500" style="animation-delay: 0.1s;">
+        <!-- Input Section -->
+        <div class="space-y-6">
+          <div class="relative group">
+            <input 
+              type="text" 
+              id="inputText" 
+              placeholder="Masukkan teks kamu..."
+              class="w-full px-6 py-4 bg-slate-800/50 border border-slate-600 rounded-2xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 group-hover:bg-slate-800/70 animate-pulse-subtle"
+            >
+            <div class="absolute inset-0 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
+          </div>
+
+          <!-- Generate Button -->
+          <button 
+            onclick="generateText()" 
+            id="generateBtn"
+            class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-4 px-6 rounded-2xl transition-all duration-300 transform hover:scale-105 hover:shadow-xl flex items-center justify-center space-x-2 group"
+          >
+            <span id="btnText">Generate Brat</span>
+            <svg id="btnIcon" class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Result Section -->
+        <div id="result" class="mt-8 text-center min-h-[200px] flex flex-col items-center justify-center">
+          <div class="text-slate-400 animate-fade-in-up">
+            <svg class="w-16 h-16 mx-auto mb-4 opacity-50 animate-float" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+            <p class="animate-pulse">Brat image kamu akan muncul di sini</p>
+          </div>
+          
+          <!-- Loading -->
+          <div id="loadingText" class="hidden text-blue-400 animate-pulse">
+            <div class="w-8 h-8 border-4 border-blue-500/30 border-t-blue-500 rounded-full animate-spin mx-auto mb-3"></div>
+            <p>Processing...</p>
+          </div>
+          
+          <!-- Result Image -->
+          <img id="resultImage" class="hidden max-w-full rounded-2xl shadow-lg mt-4" alt="Generated Brat Image">
+          
+          <!-- Download Button -->
+          <div id="downloadContainer" class="mt-4"></div>
+        </div>
+      </div>
+
+      <!-- Sample Text - Quick Access -->
+      <div class="mt-6 animate-slide-up" style="animation-delay: 0.2s;">
+        <div class="bg-white/5 rounded-2xl p-6 border border-white/10 backdrop-blur-sm hover:bg-white/10 transition-all duration-300">
+          <h5 class="text-white font-medium mb-3 text-center">Contoh Teks Populer - Klik untuk coba!</h5>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+            <div class="bg-gradient-to-r from-blue-500/10 to-purple-500/10 p-3 rounded-lg border border-white/10 hover:scale-105 transition-all duration-300 cursor-pointer animate-fade-in sample-text">
+              <p class="text-slate-300">"kelazz"</p>
+            </div>
+            <div class="bg-gradient-to-r from-purple-500/10 to-pink-500/10 p-3 rounded-lg border border-white/10 hover:scale-105 transition-all duration-300 cursor-pointer animate-fade-in sample-text">
+              <p class="text-slate-300">"keren anjir"</p>
+            </div>
+            <div class="bg-gradient-to-r from-pink-500/10 to-blue-500/10 p-3 rounded-lg border border-white/10 hover:scale-105 transition-all duration-300 cursor-pointer animate-fade-in sample-text" style="animation-delay: 0.1s;">
+              <p class="text-slate-300">"website keren"</p>
+            </div>
+            <div class="bg-gradient-to-r from-blue-500/10 to-purple-500/10 p-3 rounded-lg border border-white/10 hover:scale-105 transition-all duration-300 cursor-pointer animate-fade-in sample-text" style="animation-delay: 0.1s;">
+              <p class="text-slate-300">"by Nazril"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Information Section -->
+    <div class="w-full max-w-4xl mx-auto mb-8 animate-slide-up" style="animation-delay: 0.3s;">
+      <div class="backdrop-blur-lg bg-white/5 rounded-3xl shadow-2xl border border-white/10 p-8 hover:bg-white/8 transition-all duration-500">
+        <div class="text-center mb-8">
+          <h3 class="text-2xl md:text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent mb-4">
+            Apa itu Brat Generator?
+          </h3>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+          <div class="space-y-6">
+            <div class="bg-white/5 rounded-2xl p-6 border border-white/10 hover:bg-white/10 hover:scale-105 transition-all duration-300 animate-slide-in-left">
+              <div class="flex items-start space-x-4">
+                <div class="bg-blue-500/20 p-3 rounded-xl">
+                  <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2m-9 0h10m-10 0a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V6a2 2 0 00-2-2"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="text-lg font-semibold text-white mb-2">Tentang Brat</h4>
+                  <p class="text-slate-300 text-sm leading-relaxed">
+                    Brat adalah aesthetic text yang sedang viral sekarang, dengan khas font yang unik, menjadi trend besar di media sosial.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white/5 rounded-2xl p-6 border border-white/10 hover:bg-white/10 hover:scale-105 transition-all duration-300 animate-slide-in-left" style="animation-delay: 0.1s;">
+              <div class="flex items-start space-x-4">
+                <div class="bg-purple-500/20 p-3 rounded-xl">
+                  <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="text-lg font-semibold text-white mb-2">Viral Trend</h4>
+                  <p class="text-slate-300 text-sm leading-relaxed">
+                    Style brat menjadi fenomena viral dengan yang iconic dan typography yang bold, perfect untuk konten Gen Z.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <div class="bg-white/5 rounded-2xl p-6 border border-white/10 hover:bg-white/10 hover:scale-105 transition-all duration-300 animate-slide-in-right">
+              <div class="flex items-start space-x-4">
+                <div class="bg-pink-500/20 p-3 rounded-xl">
+                  <svg class="w-6 h-6 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="text-lg font-semibold text-white mb-2">Perfect untuk Social Media</h4>
+                  <p class="text-slate-300 text-sm leading-relaxed">
+                    Cocok untuk Instagram stories, TikTok, Twitter, dan platform media sosial lainnya dengan aesthetic yang eye-catching.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white/5 rounded-2xl p-6 border border-white/10 hover:bg-white/10 hover:scale-105 transition-all duration-300 animate-slide-in-right" style="animation-delay: 0.1s;">
+              <div class="flex items-start space-x-4">
+                <div class="bg-blue-600/20 p-3 rounded-xl">
+                  <svg class="w-6 h-6 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="text-lg font-semibold text-white mb-2">Easy & Fun</h4>
+                  <p class="text-slate-300 text-sm leading-relaxed">
+                    Tool yang mudah digunakan untuk membuat konten quote / sticker dengan cepat, tanpa perlu skill desain yang rumit.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- How to Use -->
+        <div class="border-t border-white/10 pt-8 animate-fade-in-up" style="animation-delay: 0.4s;">
+          <h4 class="text-xl font-semibold text-white mb-6 text-center">Cara Penggunaan</h4>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="text-center hover:scale-105 transition-all duration-300 animate-slide-in-left">
+              <div class="bg-gradient-to-br from-blue-500/20 to-blue-600/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 border border-blue-500/30 animate-pulse-glow">
+                <span class="text-2xl font-bold text-blue-400">1</span>
+              </div>
+              <h5 class="text-white font-medium mb-2">Input Text</h5>
+              <p class="text-slate-400 text-sm">Masukkan teks atau kata-kata yang ingin dibuat dengan style brat</p>
+            </div>
+            <div class="text-center hover:scale-105 transition-all duration-300 animate-slide-up" style="animation-delay: 0.1s;">
+              <div class="bg-gradient-to-br from-purple-500/20 to-purple-600/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 border border-purple-500/30 animate-pulse-glow">
+                <span class="text-2xl font-bold text-purple-400">2</span>
+              </div>
+              <h5 class="text-white font-medium mb-2">Generate</h5>
+              <p class="text-slate-400 text-sm">Klik tombol generate dan tunggu image dengan style brat dibuat</p>
+            </div>
+            <div class="text-center hover:scale-105 transition-all duration-300 animate-slide-in-right" style="animation-delay: 0.2s;">
+              <div class="bg-gradient-to-br from-pink-500/20 to-pink-600/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 border border-pink-500/30 animate-pulse-glow">
+                <span class="text-2xl font-bold text-pink-400">3</span>
+              </div>
+              <h5 class="text-white font-medium mb-2">Download & Share</h5>
+              <p class="text-slate-400 text-sm">Download hasil brat image atau langsung share ke media sosial</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Decorative Elements -->
+    <div class="fixed top-20 left-10 w-2 h-2 bg-green-400 rounded-full animate-ping opacity-70"></div>
+    <div class="fixed top-40 right-20 w-3 h-3 bg-lime-400 rounded-full animate-bounce opacity-60"></div>
+    <div class="fixed bottom-20 left-20 w-2 h-2 bg-emerald-400 rounded-full animate-pulse opacity-50"></div>
+    <div class="fixed bottom-40 right-10 w-4 h-4 bg-green-500 rounded-full animate-ping opacity-40" style="animation-delay: 1s;"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="relative z-10 bg-gradient-to-r from-slate-900/90 to-purple-900/90 backdrop-blur-lg border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-12">
+      <div class="grid md:grid-cols-4 gap-8">
+        <!-- Brand Section -->
+        <div class="md:col-span-2">
+          <h3 class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent mb-4">
+            Brat Generator
+          </h3>
+          <p class="text-slate-300 text-sm leading-relaxed mb-4">
+            Tool online gratis untuk membuat teks dengan aesthetic teks yang viral dan trend. 
+            Perfect untuk content creator dan social media enthusiast.
+          </p>
+         
+        </div>
+
+        <!-- Quick Links -->
+        
+
+        <!-- Resources -->
+        <div>
+          <h4 class="text-white font-semibold mb-4">Resources</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-slate-300 hover:text-white transition-colors duration-300 text-sm">FAQ</a></li>
+            <li><a href="#" class="text-slate-300 hover:text-white transition-colors duration-300 text-sm">Tutorial</a></li>
+            <li><a href="#" class="text-slate-300 hover:text-white transition-colors duration-300 text-sm">Tips & Tricks</a></li>
+            <li><a href="#" class="text-slate-300 hover:text-white transition-colors duration-300 text-sm">Support</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Section -->
+      <div class="border-t border-white/10 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <div class="text-slate-400 text-sm mb-4 md:mb-0">
+          © 2025 Brat Generator. Made with by Nazril. 
+       </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- External JavaScript -->
+  <script src="/js/brat.js"></script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"de6567f498cb4c2ca0e6382761fd891d","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
